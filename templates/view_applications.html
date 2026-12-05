@@ -1,0 +1,125 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Page Heading -->
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">All Job Applications</h2>
+
+        <p class="text-secondary mb-0">
+            View and review applications submitted by users.
+        </p>
+
+    </div>
+
+    <a href="{% url 'manage_jobs' %}"
+       class="btn btn-outline-secondary">
+        Back to Manage Jobs
+    </a>
+
+</div>
+
+
+<!-- Application Count -->
+<div class="row mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card p-3">
+
+            <small class="text-secondary">
+                Total Applications
+            </small>
+
+            <h3 class="fw-bold mb-0 mt-2">
+                {{ applications|length }}
+            </h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Applications Table -->
+<div class="card p-3 p-md-4">
+
+    <h5 class="fw-bold mb-3">Application Records</h5>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead class="table-light">
+
+                <tr>
+                    <th class="py-3">Username</th>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Message</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for application in applications %}
+
+                <tr>
+
+                    <td class="fw-semibold">
+                        {{ application.user.username }}
+                    </td>
+
+                    <td>
+                        {{ application.job.title }}
+                    </td>
+
+                    <td>
+                        {{ application.job.company }}
+                    </td>
+
+                    <td style="min-width: 200px;">
+
+                        <span class="text-secondary">
+                            {{ application.message|truncatechars:80 }}
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center py-5">
+
+                        <h5 class="fw-bold">
+                            No Applications Found
+                        </h5>
+
+                        <p class="text-secondary mb-0">
+                            No users have applied for jobs yet.
+                        </p>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

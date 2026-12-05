@@ -1,0 +1,146 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Page Heading -->
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+    <div>
+        <h2 class="fw-bold mb-1">Manage Jobs</h2>
+
+        <p class="text-secondary mb-0">
+            Create, update and manage job opportunities.
+        </p>
+    </div>
+
+    <div class="d-flex gap-2">
+
+        <a href="{% url 'view_applications' %}"
+           class="btn btn-outline-primary">
+            View Applications
+        </a>
+
+        <a href="{% url 'add_job' %}" class="btn btn-primary">
+            + Add New Job
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- Job Count -->
+<div class="row mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card p-3">
+
+            <small class="text-secondary">Total Jobs</small>
+
+            <h3 class="fw-bold mb-0 mt-2">
+                {{ jobs|length }}
+            </h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Jobs Table -->
+<div class="card p-3 p-md-4">
+
+    <h5 class="fw-bold mb-3">Available Jobs</h5>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead class="table-light">
+
+                <tr>
+                    <th class="py-3">Job Title</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Salary</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for job in jobs %}
+
+                <tr>
+
+                    <td class="fw-semibold">
+                        {{ job.title }}
+                    </td>
+
+                    <td>
+                        {{ job.company }}
+                    </td>
+
+                    <td class="text-secondary">
+                        {{ job.location }}
+                    </td>
+
+                    <td class="fw-semibold">
+                        ₹{{ job.salary }}
+                    </td>
+
+                    <td>
+
+                        <div class="d-flex gap-2">
+
+                            <a href="{% url 'edit_job' job.id %}"
+                               class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'delete_job' job.id %}"
+                               class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="5" class="text-center py-5">
+
+                        <h5 class="fw-bold">No Jobs Available</h5>
+
+                        <p class="text-secondary">
+                            Start by adding your first job opportunity.
+                        </p>
+
+                        <a href="{% url 'add_job' %}" class="btn btn-primary">
+                            Add New Job
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,143 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="text-center py-5 mb-4">
+
+    <span class="badge bg-primary-subtle text-primary mb-3">
+        Find Your Future
+    </span>
+
+    <h1 class="fw-bold display-5">
+        Find Your <span class="text-primary">Dream Job</span>
+    </h1>
+
+    <p class="text-secondary mt-3">
+        Explore exciting opportunities and take the next step in your career.
+    </p>
+
+</div>
+
+
+<!-- Search Section -->
+<div class="row justify-content-center mb-5">
+
+    <div class="col-md-9 col-lg-8">
+
+        <form method="GET">
+
+            <div class="input-group shadow-sm">
+
+                <input type="text"
+                       name="search"
+                       class="form-control p-3"
+                       placeholder="Search job title, company or keyword..."
+                       value="{{ request.GET.search }}">
+
+                <button type="submit" class="btn btn-primary px-4">
+                    Search Jobs
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Jobs Section -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h3 class="fw-bold mb-1">Latest Opportunities</h3>
+        <p class="text-secondary mb-0">Explore available job openings</p>
+    </div>
+
+    <span class="badge bg-light text-dark border">
+        {{ jobs|length }} Jobs
+    </span>
+
+</div>
+
+
+<!-- Job Cards -->
+<div class="row">
+
+    {% for job in jobs %}
+
+    <div class="col-md-6 col-lg-4 mb-4">
+
+        <div class="card h-100 p-2">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-start mb-3">
+
+                    <div class="bg-primary-subtle text-primary rounded p-3">
+                        <i class="fw-bold">JOB</i>
+                    </div>
+
+                    <span class="badge bg-success-subtle text-success">
+                        Hiring
+                    </span>
+
+                </div>
+
+                <h5 class="fw-bold mb-2">
+                    {{ job.title }}
+                </h5>
+
+                <p class="text-secondary mb-3">
+                    {{ job.company }}
+                </p>
+
+                <hr class="text-secondary">
+
+                <p class="text-secondary mb-2">
+                    <i class="text-primary">●</i>
+                    {{ job.location }}
+                </p>
+
+                <p class="fw-semibold mb-4">
+                    ₹{{ job.salary }}
+                    <span class="text-secondary fw-normal small">
+                        / Salary
+                    </span>
+                </p>
+
+                <a href="{% url 'job_detail' job.id %}"
+                   class="btn btn-outline-primary w-100">
+                    View Details →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="col-12">
+
+        <div class="card text-center p-5">
+
+            <h5 class="fw-bold">No Jobs Found</h5>
+
+            <p class="text-secondary mb-0">
+                Try searching with a different keyword.
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
